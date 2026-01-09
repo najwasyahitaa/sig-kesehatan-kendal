@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>SIG Kesehatan Kendal</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Dewi
+  * Template URL: https://bootstrapmade.com/dewi-free-multi-purpose-html-template/
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+  <div class="container-fluid container-xl position-relative d-flex align-items-center">
+    <a href="index.html" class="logo d-flex align-items-center me-auto">
+      <!-- Uncomment the line below if you also wish to use an image logo -->
+      <!-- <img src="assets/img/logo.png" alt=""> -->
+    </a>
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="#hero" class="active">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li class="dropdown">
+          <a href="#peta">
+            <span>Peta</span> 
+            <i class="bi bi-chevron-down toggle-dropdown"></i>
+          </a>
+          <ul>
+            <li><a href="#peta" onclick="loadMap('GIS_Kecamatan')"><i class="bi bi-map"></i> Peta Overview</a></li>
+            <li><a href="#peta" onclick="loadMap('Puskesmas')"><i class="bi bi-hospital"></i> Puskesmas</a></li>
+            <li><a href="#peta" onclick="loadMap('GIS_Dokter')"><i class="bi bi-person-badge"></i> Dokter</a></li>
+            <li><a href="#peta" onclick="loadMap('GIS_Perawat')"><i class="bi bi-heart-pulse"></i> Perawat</a></li>
+            <li><a href="#peta" onclick="loadMap('GIS_Bidan')"><i class="bi bi-person-hearts"></i> Bidan</a></li>
+            <li><a href="#peta" onclick="loadMap('GIS_Farmasi')"><i class="bi bi-capsule"></i> Farmasi</a></li>
+            <li><a href="#peta" onclick="loadMap('GIS_AhliGizi')"><i class="bi bi-apple"></i> Ahli Gizi</a></li>
+          </ul>
+        </li>
+        <li><a href="#data">Data</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+  </div>
+</header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="assets/img/kendal.jpg" alt="" data-aos="fade-in">
+
+      <div class="hero-section" style="padding-top: 90px; padding-bottom: 80px;">
+        <div class="container">
+          <div class="row justify-content-center">
+          <div class="col-lg-10 text-center">
+              <h1 style="font-size: 48px; font-weight: bold; margin-bottom: 20px; line-height: 1.3;">
+                  Pemetaan Puskesmas dan Tenaga Kesehatan di Kabupaten Kendal Tahun 2024
+              </h1> 
+              <p style="font-size: 16px; line-height: 1.5; margin-bottom: 20px; text-align: justify; text-align-last: center;">
+                Website ini menyajikan Sistem Informasi Geografis (SIG) yang menampilkan distribusi tenaga kesehatan di Kabupaten Kendal melalui peta tematik interaktif. Pengguna dapat melihat persebaran dokter, perawat, bidan, dan total tenaga kesehatan di setiap kecamatan untuk mengetahui wilayah dengan ketersediaan tenaga kesehatan paling rendah hingga paling tinggi. 
+              <div class="text-center">
+           </div>
+        </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+  
+ <!-- Tentang Section -->
+<section id="tentang" class="Tentang section" style="padding: 60px 0;">
+  
+  <!-- Bagian Judul -->
+  <div class="container">
+    <div class="text-center" style="margin-bottom: 50px;">
+     <h3 style="
+        font-size: 28px; 
+        font-weight: bold; 
+        color: #2c3e50; 
+        margin-bottom: 20px;
+      ">
+        <i class="bi bi-book" style="color: #3498db; margin-right: 10px;"></i>
+        Latar Belakang
+      </h3>
+    </div>
+    
+      <p style="
+        text-align: center; 
+        line-height: 1.8; 
+        color: #555; 
+        margin-bottom: 15px;
+        padding: 0 10px;
+      ">
+        Kabupaten Kendal dengan luas wilayah sekitar 1.002,23 km² terbagi menjadi 20 kecamatan 
+        dengan karakteristik geografis yang beragam, mulai dari dataran rendah di wilayah utara 
+        hingga kawasan perbukitan di bagian selatan. Keberagaman kondisi geografis ini berpengaruh 
+        terhadap pola sebaran penduduk dan tingkat aksesibilitas masyarakat terhadap layanan kesehatan 
+        di setiap wilayah.
+      </p>
+
+      <p style="
+        text-align: center; 
+        line-height: 1.8; 
+        color: #555; 
+        margin-bottom: 15px;
+        padding: 0 10px;
+      ">
+        Pertumbuhan populasi yang terus meningkat, menciptakan tantangan tersendiri dalam distribusi tenaga kesehatan dan fasilitas penunjang. 
+        Data menunjukkan adanya kesenjangan jumlah tenaga medis antar kecamatan, dimana beberapa 
+        wilayah memiliki rasio tenaga kesehatan yang memadai, sementara wilayah lainnya masih 
+        mengalami kekurangan. Ketimpangan ini berpotensi menurunkan kualitas layanan kesehatan 
+        jika tidak ditangani melalui perencanaan yang berbasis data dan kondisi aktual di lapangan.
+      </p>
+    </div>
+</div>
+
+
+    <!-- Tujuan -->
+    <div class="container">
+    <div class="text-center" style="margin-bottom: 50px;">
+     <h3 style="
+        font-size: 28px; 
+        font-weight: bold; 
+        color: #2c3e50; 
+        margin-bottom: 20px;
+      ">
+        <i class="bi bi-bullseye" style="color: #3498db; margin-right: 10px;"></i>
+        Tujuan 
+      </h3>
+          <p style="text-align: justify; line-height: 1.8; color: #555;">
+            Menyediakan sistem informasi geografis yang menampilkan persebaran puskesmas dan tenaga kesehatan 
+            di Kabupaten Kendal secara interaktif dan mudah diakses.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ruang Lingkup -->
+     <div class="container">
+    <div class="text-center" style="margin-bottom: 50px;">
+     <h3 style="
+        font-size: 28px; 
+        font-weight: bold; 
+        color: #2c3e50; 
+        margin-bottom: 20px;
+      ">
+        <i class="bi bi-geo-alt" style="color: #3498db; margin-right: 10px;"></i>
+        Ruang Lingkup
+      </h3>
+      
+      <div class="row">
+        <div class="col-md-6" style="margin-bottom: 20px;">
+          <div style="padding: 25px; background: #fff; border-left: 4px solid #3498db; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+            <h5 style="font-weight: bold; color: #2c3e50; margin-bottom: 15px;">Wilayah Kajian</h5>
+            <p style="color: #555; line-height: 1.8; margin: 0;">
+              Seluruh wilayah Kabupaten Kendal yang mencakup 20 kecamatan dengan berbagai karakteristik geografis 
+              dan demografis yang berbeda.
+            </p>
+          </div>
+        </div>
+        
+        <div class="col-md-6" style="margin-bottom: 20px;">
+          <div style="padding: 25px; background: #fff; border-left: 4px solid #e74c3c; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+            <h5 style="font-weight: bold; color: #2c3e50; margin-bottom: 15px;">Data yang Dipetakan</h5>
+            <p style="color: #555; line-height: 1.8; margin: 0;">
+              Lokasi puskesmas, jumlah dan distribusi dokter, perawat, bidan, serta total tenaga kesehatan 
+              di setiap kecamatan.
+            </p>
+          </div>
+        </div>
+        
+        <div class="col-md-6" style="margin-bottom: 20px;">
+          <div style="padding: 25px; background: #fff; border-left: 4px solid #27ae60; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+            <h5 style="font-weight: bold; color: #2c3e50; margin-bottom: 15px;">Periode Data</h5>
+            <p style="color: #555; line-height: 1.8; margin: 0;">
+              Data yang digunakan merupakan data terkini tahun 2024 yang bersumber dari Dinas Kesehatan 
+              Kabupaten Kendal.
+            </p>
+          </div>
+        </div>
+        
+        <div class="col-md-6" style="margin-bottom: 20px;">
+          <div style="padding: 25px; background: #fff; border-left: 4px solid #f39c12; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+            <h5 style="font-weight: bold; color: #2c3e50; margin-bottom: 15px;">Teknologi yang Digunakan</h5>
+            <p style="color: #555; line-height: 1.8; margin: 0;">
+              Sistem Informasi Geografis (SIG) berbasis web dengan peta interaktif yang dapat diakses 
+              secara online oleh masyarakat luas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- Peta Section -->
+<section id="peta" class="Peta section">
+  <!-- Bagian Judul -->
+  <div class="text-center" style="padding: 40px 20px 20px 20px; margin: 0; background-color: #fff;">
+    <h3 style="margin: 0 0 10px 0; font-size: 32px; font-weight: bold;">
+      Peta Persebaran Puskesmas dan Tenaga Kesehatan di Kendal
+    </h3>
+  </div>
+
+  <!-- Container Peta GIS -->
+  <div class="container" style="margin-top: 20px; padding-top: 0;">
+    <div style="position: relative; height: 400px; width: 100%; margin: 0; padding: 0; border: 2px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+      
+      <!-- Zoom Controls -->
+      <div class="zoom-controls">
+        <button class="zoom-btn" onclick="zoomIn()" title="Zoom In">+</button>
+        <button class="zoom-btn" onclick="zoomOut()" title="Zoom Out">−</button>
+        <button class="zoom-btn" onclick="resetZoom()" title="Reset Zoom">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+
+      <!-- Map Frame -->
+      <iframe id="mapFrame" 
+              src="GIS_Kecamatan/index.html"
+              style="width: 100%; height: 100%; border: none; margin: 0; padding: 0; display: block;" 
+              title="Peta GIS Kendal">
+      </iframe>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" style="display: none; text-align: center; padding: 10px; color: #007bff;">
+      <i class="bi bi-arrow-repeat" style="animation: spin 1s linear infinite; font-size: 20px;"></i>
+      <span style="margin-left: 8px;">Memuat peta...</span>
+    </div>
+  </div>
+
+  <!-- Analisis Peta -->
+  <div class="container" style="margin-top: 40px; margin-bottom: 50px;">
+    <div class="row">
+      <div class="col-lg-12">
+        <div id="analysisContent">
+          <h4 class="mb-4">Analisis Peta</h4>
+          <p style="text-align: justify; line-height: 1.8;">
+            Berdasarkan peta tematik berjudul "Pemetaan Puskesmas dan Persebaran Tenaga Kesehatan di Kabupaten Kendal" dapat dilihat bahwa:
+          </p>
+          
+          <ol style="text-align: justify; line-height: 1.8;">
+            <li class="mb-2">
+              Kecamatan <strong>Weleri, Gemuh, Kendal, dan Boja</strong> termasuk dalam kategori sangat banyak tenaga kesehatan dengan kisaran antara <strong>176–650 orang</strong>.
+            </li>
+            <li class="mb-2">
+              Kecamatan <strong>Pegandon, Sukorejo, Rowosari, Brangsong, dan Kaliwungu</strong> berada dikategori sedang dengan jumlah tenaga kesehatan antara <strong>72–176 orang</strong>.
+            </li>
+            <li class="mb-2">
+              Sementara kecamatan di bagian utara dan selatan seperti <strong>Ngampel, Cepiring, Ringinarum, Patebon, Kangkung, Limbangan, Singorojo, Patean, Plantungan, dan Pageruyung</strong> termasuk kategori sedikit, yaitu sekitar <strong>40–72 tenaga kesehatan</strong>.
+            </li>
+          </ol>
+          
+          <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+            Pola distribusi ini mencerminkan bahwa jumlah tenaga kesehatan lebih terkonsentrasi di bagian utara dan barat Kabupaten Kendal, khususnya di daerah perkotaan dan di jalur utama pantura seperti Kecamatan Kendal dan Weleri. Sementara itu, wilayah selatan dengan topografi perbukitan, seperti Patean dan Plantungan, memiliki tenaga kesehatan yang lebih sedikit, dikarenakan faktor aksesibilitas dan kepadatan penduduk yang lebih rendah.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- /Map Section -->
+
+<!-- CSS untuk Zoom Controls -->
+<style>
+  .zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .zoom-btn {
+    background: white;
+    border: 2px solid #ddd;
+    width: 35px;
+    height: 35px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .zoom-btn:hover {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+  }
+
+  .zoom-btn:active {
+    transform: scale(0.95);
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+ <!-- Data Section -->
+<section id="data" class="data section" style="padding: 60px 0; background: white;">
+  <div class="container" data-aos="fade-up">
+
+    <!-- Section Title -->
+    <div class="section-title text-center mb-5">
+      <h2 class="fw-bold" style="font-size: 42px; color: #2c3e50; margin-bottom: 15px; letter-spacing: -0.5px;">Data</h2>
+      <p class="text-muted" style="font-size: 18px; color: #5a6c7d; margin-bottom: 20px;">Tenaga Kesehatan Kabupaten Kendal</p>
+      <div style="width: 60px; height: 3px; background: #007bff; margin: 0 auto; border-radius: 3px;"></div>
+    </div>
+
+    <!-- Table Container with Search -->
+    <div class="table-wrapper mb-5" style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold mb-0" style="color: #2c3e50;">Tabel Data per Kecamatan</h3>
+        <div class="input-group" style="max-width: 300px;">
+          <span class="input-group-text" style="background: #f8f9fa; border: 1px solid #dee2e6;">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" id="searchTable" class="form-control" placeholder="Cari kecamatan..." style="border: 1px solid #dee2e6;">
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle" id="dataTable">
+          <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <tr class="text-center">
+              <th style="border: none; padding: 15px;">No</th>
+              <th style="border: none; padding: 15px;">Kecamatan</th>
+              <th style="border: none; padding: 15px;"><i class="bi bi-person-badge"></i> Dokter</th>
+              <th style="border: none; padding: 15px;"><i class="bi bi-heart-pulse"></i> Perawat</th>
+              <th style="border: none; padding: 15px;"><i class="bi bi-person-hearts"></i> Bidan</th>
+              <th style="border: none; padding: 15px;"><i class="bi bi-capsule"></i> Farmasi</th>
+              <th style="border: none; padding: 15px;"><i class="bi bi-apple"></i> Ahli Gizi</th>
+              <th style="border: none; padding: 15px;"><i class="bi bi-bar-chart-fill"></i> Total</th>
+            </tr>
+          </thead>
+          <tbody class="text-center">
+            <tr><td>1</td><td class="text-start fw-semibold">Plantungan</td><td>3</td><td>13</td><td>19</td><td>5</td><td>1</td><td class="fw-bold text-primary">41</td></tr>
+            <tr><td>2</td><td class="text-start fw-semibold">Sukorejo</td><td>7</td><td>33</td><td>39</td><td>6</td><td>3</td><td class="fw-bold text-primary">88</td></tr>
+            <tr><td>3</td><td class="text-start fw-semibold">Pageruyung</td><td>3</td><td>16</td><td>18</td><td>1</td><td>1</td><td class="fw-bold text-primary">39</td></tr>
+            <tr><td>4</td><td class="text-start fw-semibold">Patean</td><td>5</td><td>24</td><td>24</td><td>3</td><td>2</td><td class="fw-bold text-primary">58</td></tr>
+            <tr><td>5</td><td class="text-start fw-semibold">Singorojo</td><td>7</td><td>18</td><td>39</td><td>5</td><td>1</td><td class="fw-bold text-primary">70</td></tr>
+            <tr><td>6</td><td class="text-start fw-semibold">Limbangan</td><td>5</td><td>21</td><td>24</td><td>3</td><td>4</td><td class="fw-bold text-primary">57</td></tr>
+            <tr><td>7</td><td class="text-start fw-semibold">Boja</td><td>57</td><td>171</td><td>80</td><td>34</td><td>9</td><td class="fw-bold text-success">351</td></tr>
+            <tr><td>8</td><td class="text-start fw-semibold">Kaliwungu</td><td>5</td><td>99</td><td>47</td><td>20</td><td>4</td><td class="fw-bold text-primary">175</td></tr>
+            <tr><td>9</td><td class="text-start fw-semibold">Kaliwungu Selatan</td><td>41</td><td>7</td><td>20</td><td>2</td><td>1</td><td class="fw-bold text-primary">71</td></tr>
+            <tr><td>10</td><td class="text-start fw-semibold">Brangsong</td><td>9</td><td>41</td><td>32</td><td>7</td><td>2</td><td class="fw-bold text-primary">91</td></tr>
+            <tr><td>11</td><td class="text-start fw-semibold">Pegandon</td><td>5</td><td>32</td><td>34</td><td>2</td><td>2</td><td class="fw-bold text-primary">75</td></tr>
+            <tr><td>12</td><td class="text-start fw-semibold">Ngampel</td><td>4</td><td>10</td><td>27</td><td>5</td><td>1</td><td class="fw-bold text-primary">47</td></tr>
+            <tr><td>13</td><td class="text-start fw-semibold">Gemuh</td><td>59</td><td>132</td><td>75</td><td>21</td><td>3</td><td class="fw-bold text-success">290</td></tr>
+            <tr><td>14</td><td class="text-start fw-semibold">Ringinarum</td><td>3</td><td>13</td><td>23</td><td>2</td><td>2</td><td class="fw-bold text-primary">43</td></tr>
+            <tr><td>15</td><td class="text-start fw-semibold">Weleri</td><td>66</td><td>278</td><td>67</td><td>42</td><td>7</td><td class="fw-bold text-success">460</td></tr>
+            <tr><td>16</td><td class="text-start fw-semibold">Rowosari</td><td>8</td><td>41</td><td>34</td><td>5</td><td>3</td><td class="fw-bold text-primary">91</td></tr>
+            <tr><td>17</td><td class="text-start fw-semibold">Kangkung</td><td>6</td><td>12</td><td>26</td><td>5</td><td>2</td><td class="fw-bold text-primary">51</td></tr>
+            <tr><td>18</td><td class="text-start fw-semibold">Cepiring</td><td>5</td><td>28</td><td>32</td><td>3</td><td>2</td><td class="fw-bold text-primary">70</td></tr>
+            <tr><td>19</td><td class="text-start fw-semibold">Patebon</td><td>8</td><td>17</td><td>33</td><td>4</td><td>3</td><td class="fw-bold text-primary">65</td></tr>
+            <tr><td>20</td><td class="text-start fw-semibold">Kendal</td><td>97</td><td>371</td><td>97</td><td>48</td><td>35</td><td class="fw-bold text-success">648</td></tr>
+          </tbody>
+          <tfoot style="background: #f8f9fa; font-weight: bold;">
+            <tr class="text-center">
+              <td colspan="2" class="text-start" style="padding: 15px; font-size: 16px;">TOTAL KABUPATEN</td>
+              <td style="padding: 15px;">402</td>
+              <td style="padding: 15px;">1,401</td>
+              <td style="padding: 15px;">790</td>
+              <td style="padding: 15px;">223</td>
+              <td style="padding: 15px;">89</td>
+              <td style="padding: 15px; font-size: 18px; color: #007bff;">2,905</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+  <hr class="my-5">
+<h3 class="fw-bold mb-4 text-center">Grafik Total Tenaga Kesehatan per Kecamatan</h3>
+<canvas id="tenkesChart" height="120"></canvas>
+</section>
+</body>
+</html>
+
+   </section>
+   <!-- /Contact Section -->
+</main>
+
+<footer id="footer" class="footer dark-background">
+  <div class="container footer-top">
+    <div class="row gy-4">
+      
+      <!-- Kontak Kami -->
+      <div class="col-lg-4 col-md-6 footer">
+        <div class="logo d-flex align-items-center mb-3">
+          <span class="sitename">Kontak Kami</span>
+        </div>
+        <div class="footer-contact">
+          <p>Jl. Soekarno-Hatta No.193 Kendal</p>
+          <p class="mt-2"><strong>Phone:</strong> <span>(0294)164906</span></p>
+          <p><strong>Email:</strong> <span>infokendal@kendalkab.go.id</span></p>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <div class="col-lg-4 col-md-6 footer-links">
+        <div class="logo d-flex align-items-center mb-3">
+          <span class="sitename">Menu</span>
+        </div>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#peta">Peta</a></li>
+          <li><a href="#data">Data</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-lg-4 col-md-6 footer-about">
+        <div class="logo d-flex align-items-center mb-3">
+          <span class="sitename">Ikuti Kami</span>
+        </div>
+        <div class="social-links d-flex">
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Copyright Section -->
+  <div class="container copyright text-center mt-4">
+    <p>© <span>Copyright</span> <strong class="px-1 sitename">Dewi</strong> <span>All Rights Reserved</span></p>
+    <div class="credits">
+      Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a href="https://themewagon.com">ThemeWagon</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll Top -->
+<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- Preloader -->
+<div id="preloader"></div>
+
+<!-- Vendor JS Files -->
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/php-email-form/validate.js"></script>
+<script src="assets/vendor/aos/aos.js"></script>
+<script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+<script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+<script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Script untuk Load Map dan Zoom -->
+<script>
+  let currentZoom = 1;
+  const zoomStep = 0.2;
+  const minZoom = 0.5;
+  const maxZoom = 3;
+
+  // Data keterangan untuk setiap peta
+  const mapAnalysis = {
+    'GIS_Kecamatan': {
+      content: `
+        <h4 class="mb-4">Analisis Peta Overview</h4>
+        <p style="text-align: justify; line-height: 1.8;">
+          Berdasarkan peta tematik berjudul "Pemetaan Puskesmas dan Persebaran Tenaga Kesehatan di Kabupaten Kendal" dapat dilihat bahwa:
+        </p>
+        <ol style="text-align: justify; line-height: 1.8;">
+          <li class="mb-2">
+            Kecamatan <strong>Weleri, Gemuh, Kendal, dan Boja</strong> termasuk dalam kategori sangat banyak tenaga kesehatan dengan kisaran antara <strong>176–650 orang</strong>.
+          </li>
+          <li class="mb-2">
+            Kecamatan <strong>Pegandon, Sukorejo, Rowosari, Brangsong, dan Kaliwungu</strong> berada dikategori sedang dengan jumlah tenaga kesehatan antara <strong>72–176 orang</strong>.
+          </li>
+          <li class="mb-2">
+            Sementara kecamatan di bagian utara dan selatan seperti <strong>Ngampel, Cepiring, Ringinarum, Patebon, Kangkung, Limbangan, Singorojo, Patean, Plantungan, dan Pageruyung</strong> termasuk kategori sedikit, yaitu sekitar <strong>40–72 tenaga kesehatan</strong>.
+          </li>
+        </ol>
+        <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+          Pola distribusi ini mencerminkan bahwa jumlah tenaga kesehatan lebih terkonsentrasi di bagian utara dan barat Kabupaten Kendal, khususnya di daerah perkotaan dan di jalur utama pantura seperti Kecamatan Kendal dan Weleri. Sementara itu, wilayah selatan dengan topografi perbukitan, seperti Patean dan Plantungan, memiliki tenaga kesehatan yang lebih sedikit, dikarenakan faktor aksesibilitas dan kepadatan penduduk yang lebih rendah.
+        </p>
+      `
+    },
+    'Puskesmas': {
+      content: `
+        <h4 class="mb-4">Analisis Peta Puskesmas</h4>
+        <p style="text-align: justify; line-height: 1.8;">
+          Berdasarkan peta persebaran Puskesmas di Kabupaten Kendal, dapat dilihat bahwa:
+        </p>
+        <ol style="text-align: justify; line-height: 1.8;">
+          <li class="mb-2">
+            Setiap kecamatan di Kabupaten Kendal memiliki <strong>minimal satu fasilitas Puskesmas</strong> yang melayani kebutuhan kesehatan dasar masyarakat.
+          </li>
+          <li class="mb-2">
+            Kecamatan dengan wilayah lebih luas seperti <strong>Boja, Kaliwungu, dan Plantungan</strong> memiliki lebih dari satu Puskesmas untuk menjangkau seluruh area pelayanan.
+          </li>
+          <li class="mb-2">
+            Sebagian besar Puskesmas terletak di <strong>pusat kecamatan atau lokasi strategis</strong> yang mudah diakses oleh masyarakat, terutama di kecamatan perkotaan seperti Kendal dan Weleri.
+          </li>
+        </ol>
+        <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+          Distribusi Puskesmas ini menunjukkan upaya pemerataan akses pelayanan kesehatan primer di seluruh wilayah Kabupaten Kendal. Namun, untuk kecamatan dengan topografi berbukit dan aksesibilitas terbatas seperti Plantungan dan Singorojo, diperlukan Puskesmas Pembantu dan Poskesdes tambahan untuk memastikan jangkauan layanan yang optimal ke seluruh desa.
+        </p>
+      `
+    },
+    'GIS_Dokter': {
+      content: `
+        <h4 class="mb-4">Analisis Peta Tenaga Dokter</h4>
+        <p style="text-align: justify; line-height: 1.8;">
+          Berdasarkan peta persebaran tenaga dokter di Kabupaten Kendal, dapat diidentifikasi bahwa:
+        </p>
+        <ol style="text-align: justify; line-height: 1.8;">
+          <li class="mb-2">
+            Konsentrasi dokter tertinggi berada di kecamatan <strong>Kendal, Weleri, dan Boja</strong> yang merupakan pusat perkotaan dengan fasilitas kesehatan rujukan seperti rumah sakit dan klinik swasta.
+          </li>
+          <li class="mb-2">
+            Kecamatan di wilayah <strong>selatan dan perbatasan</strong> seperti Plantungan, Sukorejo, dan Singorojo memiliki jumlah dokter yang lebih terbatas, umumnya hanya dokter umum di Puskesmas.
+          </li>
+          <li class="mb-2">
+            Rasio dokter per penduduk masih menunjukkan <strong>kesenjangan antara wilayah perkotaan dan pedesaan</strong>, dengan wilayah urban memiliki akses yang lebih baik terhadap berbagai spesialisasi medis.
+          </li>
+        </ol>
+        <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+          Pola distribusi ini mencerminkan tantangan pemerataan tenaga dokter di Indonesia, dimana wilayah perkotaan lebih menarik bagi tenaga medis karena faktor infrastruktur, kesempatan pengembangan karir, dan kondisi sosial ekonomi. Diperlukan kebijakan insentif khusus dan program penempatan dokter untuk meningkatkan ketersediaan layanan medis di wilayah terpencil dan pegunungan.
+        </p>
+      `
+    },
+    'GIS_Perawat': {
+      content: `
+        <h4 class="mb-4">Analisis Peta Tenaga Perawat</h4>
+        <p style="text-align: justify; line-height: 1.8;">
+          Berdasarkan peta persebaran tenaga perawat di Kabupaten Kendal, terlihat bahwa:
+        </p>
+        <ol style="text-align: justify; line-height: 1.8;">
+          <li class="mb-2">
+            Tenaga perawat memiliki <strong>distribusi yang lebih merata</strong> dibandingkan tenaga dokter, dengan ketersediaan di hampir seluruh Puskesmas dan fasilitas kesehatan tingkat kecamatan.
+          </li>
+          <li class="mb-2">
+            Kecamatan <strong>Kendal, Weleri, Boja, dan Kaliwungu</strong> memiliki jumlah perawat terbanyak karena adanya rumah sakit, klinik, dan Puskesmas rawat inap yang membutuhkan perawat dalam jumlah besar.
+          </li>
+          <li class="mb-2">
+            Meskipun lebih merata, wilayah <strong>pegunungan selatan</strong> seperti Plantungan dan Patean masih menghadapi tantangan dalam mempertahankan tenaga perawat karena faktor geografis dan sosial ekonomi.
+          </li>
+        </ol>
+        <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+          Perawat merupakan tulang punggung pelayanan kesehatan, terutama di tingkat primer dan sekunder. Distribusi yang relatif lebih merata menunjukkan keberhasilan program pendidikan dan penempatan perawat. Namun demikian, perlu perhatian khusus terhadap rasio perawat-pasien di fasilitas kesehatan sibuk dan program retensi di daerah terpencil untuk memastikan kualitas pelayanan yang optimal.
+        </p>
+      `
+    },
+    'GIS_Bidan': {
+      content: `
+        <h4 class="mb-4">Analisis Peta Tenaga Bidan</h4>
+        <p style="text-align: justify; line-height: 1.8;">
+          Berdasarkan peta persebaran tenaga bidan di Kabupaten Kendal, dapat dilihat bahwa:
+        </p>
+        <ol style="text-align: justify; line-height: 1.8;">
+          <li class="mb-2">
+            Bidan memiliki <strong>jangkauan distribusi paling luas</strong> hingga ke tingkat desa melalui program Bidan Desa dan Poskesdes, mencerminkan prioritas pada kesehatan ibu dan anak.
+          </li>
+          <li class="mb-2">
+            Setiap kecamatan memiliki tenaga bidan yang cukup, dengan konsentrasi lebih tinggi di <strong>Kendal, Weleri, Boja, dan Brangsong</strong> yang memiliki jumlah penduduk dan angka kelahiran lebih besar.
+          </li>
+          <li class="mb-2">
+            Program <strong>Bidan Desa</strong> telah berhasil menempatkan tenaga bidan bahkan di wilayah terpencil seperti Plantungan, Singorojo, dan Pageruyung untuk mendekatkan layanan kesehatan maternal dan neonatal kepada masyarakat.
+          </li>
+        </ol>
+        <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+          Keberhasilan distribusi bidan ini merupakan hasil dari komitmen pemerintah terhadap penurunan angka kematian ibu dan bayi. Kehadiran bidan di setiap desa memastikan ibu hamil mendapat pendampingan sejak masa kehamilan, persalinan, hingga nifas. Ke depan, perlu penguatan kapasitas bidan melalui pelatihan berkelanjutan dan penyediaan fasilitas yang memadai untuk meningkatkan kualitas layanan kesehatan reproduksi.
+        </p>
+      `
+    },
+    'GIS_Farmasi': {
+      content: `
+        <h4 class="mb-4">Analisis Peta Tenaga Farmasi</h4>
+        <p style="text-align: justify; line-height: 1.8;">
+          Berdasarkan peta persebaran tenaga farmasi di Kabupaten Kendal, terlihat bahwa:
+        </p>
+        <ol style="text-align: justify; line-height: 1.8;">
+          <li class="mb-2">
+            Tenaga farmasi terkonsentrasi di <strong>fasilitas kesehatan yang memiliki apotek atau instalasi farmasi</strong>, terutama di Puskesmas, rumah sakit, dan apotek swasta di wilayah perkotaan.
+          </li>
+          <li class="mb-2">
+            Kecamatan <strong>Kendal, Weleri, Boja, dan Kaliwungu</strong> memiliki jumlah tenaga farmasi terbanyak karena banyaknya apotek, toko obat, dan fasilitas kesehatan tingkat lanjut.
+          </li>
+          <li class="mb-2">
+            Wilayah pedesaan dan pegunungan seperti <strong>Plantungan, Singorojo, dan Pageruyung</strong> memiliki keterbatasan tenaga farmasi, dengan ketersediaan hanya di Puskesmas induk.
+          </li>
+        </ol>
+        <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+          Distribusi tenaga farmasi yang belum merata menunjukkan tantangan dalam menjamin akses masyarakat terhadap obat yang rasional dan aman. Di wilayah dengan tenaga farmasi terbatas, seringkali terjadi dispensing obat oleh tenaga non-farmasi yang berisiko terhadap medication error. Diperlukan program insentif dan regulasi untuk meningkatkan ketersediaan apoteker dan tenaga teknis kefarmasian di seluruh wilayah, terutama daerah terpencil.
+        </p>
+      `
+    },
+    'GIS_AhliGizi': {
+      content: `
+        <h4 class="mb-4">Analisis Peta Tenaga Ahli Gizi</h4>
+        <p style="text-align: justify; line-height: 1.8;">
+          Berdasarkan peta persebaran tenaga ahli gizi di Kabupaten Kendal, dapat diidentifikasi bahwa:
+        </p>
+        <ol style="text-align: justify; line-height: 1.8;">
+          <li class="mb-2">
+            Tenaga ahli gizi memiliki <strong>ketersediaan yang masih terbatas</strong> dibandingkan tenaga kesehatan lainnya, dengan fokus penempatan di Puskesmas dan rumah sakit.
+          </li>
+          <li class="mb-2">
+            Konsentrasi tertinggi berada di kecamatan <strong>Kendal, Weleri, dan Boja</strong> yang memiliki rumah sakit dan program gizi berbasis masyarakat yang lebih aktif.
+          </li>
+          <li class="mb-2">
+            Banyak kecamatan di wilayah <strong>selatan dan timur</strong> yang masih kekurangan tenaga ahli gizi, padahal wilayah ini rentan terhadap masalah stunting dan gizi buruk pada balita.
+          </li>
+        </ol>
+        <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+          Keterbatasan tenaga ahli gizi merupakan tantangan serius mengingat tingginya prevalensi masalah gizi di Indonesia, termasuk stunting, wasting, dan obesitas. Kehadiran ahli gizi sangat penting untuk edukasi gizi masyarakat, penanganan kasus gizi buruk, dan program preventif seperti pemberian makanan tambahan. Perlu penambahan formasi dan penguatan program pendidikan gizi untuk memastikan setiap Puskesmas memiliki minimal satu tenaga ahli gizi yang kompeten.
+        </p>
+      `
+    }
+  };
+
+  function loadMap(mapType) {
+    const mapFrame = document.getElementById('mapFrame');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const analysisContent = document.getElementById('analysisContent');
+
+    // Reset zoom
+    resetZoom();
+
+    // Show loading
+    loadingIndicator.style.display = 'block';
+    
+    // Update analysis content
+    if (mapAnalysis[mapType]) {
+      analysisContent.innerHTML = mapAnalysis[mapType].content;
+    }
+
+    // Change map source
+    mapFrame.src = mapType + '/index.html';
+
+    // Hide loading after iframe loads
+    mapFrame.onload = function() {
+      setTimeout(() => {
+        loadingIndicator.style.display = 'none';
+      }, 500);
+    };
+  }
+
+  function zoomIn() {
+    if (currentZoom < maxZoom) {
+      currentZoom += zoomStep;
+      applyZoom();
+    }
+  }
+
+  function zoomOut() {
+    if (currentZoom > minZoom) {
+      currentZoom -= zoomStep;
+      applyZoom();
+    }
+  }
+
+  function resetZoom() {
+    currentZoom = 1;
+    applyZoom();
+  }
+
+  function applyZoom() {
+    const mapFrame = document.getElementById('mapFrame');
+    mapFrame.style.transform = `scale(${currentZoom})`;
+    mapFrame.style.transformOrigin = 'center center';
+    mapFrame.style.transition = 'transform 0.3s ease';
+  }
+</script>
+
+<!-- SEARCH TABLE -->
+<script>
+document.getElementById("searchTable").addEventListener("keyup", function () {
+  let filter = this.value.toLowerCase();
+  let rows = document.querySelectorAll("#dataTable tbody tr");
+
+  rows.forEach(row => {
+    let kecamatan = row.cells[1].textContent.toLowerCase();
+    row.style.display = kecamatan.includes(filter) ? "" : "none";
+  });
+});
+</script>
+
+<!-- GRAFIK -->
+<script>
+const labels = [];
+const totals = [];
+
+document.querySelectorAll("#dataTable tbody tr").forEach(row => {
+  labels.push(row.cells[1].innerText);
+  totals.push(parseInt(row.cells[7].innerText));
+});
+
+const ctx = document.getElementById('tenkesChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'Total Tenaga Kesehatan',
+      data: totals,
+      borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    }
+  }
+});
+</script>
+
+<!-- Main JS File -->
+<script src="assets/js/main.js"></script>
+
+<!-- Custom JS untuk Dropdown Peta -->
+<script>
+
+// Mobile Navigation Toggle
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('DOM loaded, initializing dropdown...');
+  
+  // Dropdown toggle untuk mobile
+  const dropdownToggles = document.querySelectorAll('.navmenu .toggle-dropdown');
+  console.log('Dropdown toggles found:', dropdownToggles.length);
+  
+  dropdownToggles.forEach(toggle => {
+    toggle.addEventListener('click', function(e) {
+      if (window.innerWidth < 1200) {
+        e.preventDefault();
+        this.closest('.dropdown').querySelector('ul').classList.toggle('dropdown-active');
+        this.classList.toggle('bi-chevron-down');
+        this.classList.toggle('bi-chevron-up');
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
